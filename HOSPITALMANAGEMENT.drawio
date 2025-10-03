@@ -1,0 +1,37 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Page-1" id="CV-G3uO8jVyV8xW1W8I0">
+    <mxGraphModel dx="1317" dy="789" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="qCaPp8XaRFVzzynxkInP-3" value="+-------------------------------------------------------+&#xa;|                             Doctor                            |&#xa;+-------------------------------------------------------+&#xa;|       -  id: int                                                 |&#xa;|        -   name: string                                   |&#xa;|         - department: string                           |&#xa;|         - contact: string                                  |&#xa;|         - available: bool                                  |&#xa;+--------------------------------------------------------+&#xa;| +constructor(name, department, contact)  |&#xa;| +static incrementId(): int                            |&#xa;+-------------------------------------------------------+" style="text;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="qCaPp8XaRFVzzynxkInP-4" value="+------------------------------------------------------------------+&#xa;|     Patient                                                                 |&#xa;+------------------------------------------------------------------+&#xa;| - id: int                                                                     |&#xa;| - name: string                                                          |&#xa;| - age: int                                                                  |&#xa;| - contact: string                                                       |&#xa;| - reason: string                                                        |&#xa;| - priority: bool                                                          |&#xa;+------------------------------------------------------------------+&#xa;| +constructor(name, age, contact, reason, priority) |&#xa;| +static incrementId(): int                                         |&#xa;+------------------------------------------------------------------+" style="text;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="440" y="40" width="280" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="qCaPp8XaRFVzzynxkInP-5" value="+-------------------------------------------+&#xa;|   Appointment                              |&#xa;+-------------------------------------------+&#xa;| - id: int                                         |&#xa;| - patient: Patient                          |&#xa;| - doctor: Doctor                           |&#xa;| - time: string                                |&#xa;| - status: string                              |&#xa;+--------------------------------------------+&#xa;| +constructor(patient, doctor, time) |&#xa;| +static incrementId(): int                 |&#xa;+---------------------------------------------+" style="text;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="230" y="350" width="210" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="qCaPp8XaRFVzzynxkInP-10" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;entryX=-0.002;entryY=0.134;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.15;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="qCaPp8XaRFVzzynxkInP-3" target="qCaPp8XaRFVzzynxkInP-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="370" y="210" as="sourcePoint" />
+            <mxPoint x="420" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qCaPp8XaRFVzzynxkInP-11" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.225;entryY=0.998;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="qCaPp8XaRFVzzynxkInP-4">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="370" y="350" as="sourcePoint" />
+            <mxPoint x="420" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qCaPp8XaRFVzzynxkInP-12" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.14;exitY=-0.017;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="qCaPp8XaRFVzzynxkInP-5" target="qCaPp8XaRFVzzynxkInP-3">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="370" y="350" as="sourcePoint" />
+            <mxPoint x="420" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

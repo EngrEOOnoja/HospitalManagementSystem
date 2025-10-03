@@ -1,0 +1,78 @@
+const { Doctor, Patient, Appointment, doctors, patients, appointments, queue, addToQueue, processQueue, } = require("../src/HSP");
+
+beforeEach(() => {
+  doctors.length = 0;
+  patients.length = 0;
+  appointments.length = 0;
+  queue.length = 0;
+  Doctor.lastId = 0;
+  Patient.lastId = 0;
+  Appointment.lastId = 0;
+});
+
+test("Doctor registration works", () => {
+  const doctor = new Doctor("John Doe", "Cardiology", "12345");
+  doctors.push(doctor);
+  expect(doctors.length).toBe(1);
+  expect(doctor.name).toBe("John Doe");
+  expect(doctor.available).toBe(true);
+});
+
+test("Patient registration works", () => {
+  const patient = new Patient("Alice", 30, "555-1234", "Checkup");
+  patients.push(patient);
+  expect(patients.length).toBe(1);
+  expect(patient.name).toBe("Alice");
+  expect(patient.priority).toBe(false);
+});
+
+test("Add priority patient to queue puts them at the front", () => {
+  const patient1 = new Patient("Bob", 25, "555-1111", "Fever");
+  const patient2 = new Patient("Eve", 40, "555-2222", "Emergency", true);
+  patients.push(patient1, patient2);
+
+  addToQueue(patient1);
+  addToQueue(patient2);
+
+  expect(queue[0]).toBe(patient2.id); 
+  expect(queue[1]).toBe(patient1.id);
+});
+
+test("Processing queue assigns patient to available doctor", () => {
+  const doctor = new Doctor("Dr. Smith", "General", "555-3333");
+  const patient = new Patient("Charlie", 50, "555-4444", "Cold");
+  doctors.push(doctor);
+  patients.push(patient);
+
+  addToQueue(patient);
+  const appointment = processQueue();
+
+  expect(appointment).toBeInstanceOf(Appointment);
+  expect(appointments.length).toBe(1);
+  expect(appointment.doctor.available).toBe(false);
+});
+
+test("No available doctor returns null when processing queue", () => {
+  const doctor = new Doctor("Dr. Busy", "Surgery", "555-8888");
+  doctor.available = false;
+  doctors.push(doctor);
+
+  const patient = new Patient("Tom", 22, "555-7777", "Cough");
+  patients.push(patient);
+  addToQueue(patient);
+
+  const result = processQueue();
+  expect(result).toBeNull();
+});
+
+test("Appointments have correct default status", () => {
+  const doctor = new Doctor("Dr. Lee", "Dermatology", "555-9999");
+  const patient = new Patient("Nina", 28, "555-0000", "Skin rash");
+  doctors.push(doctor);
+  patients.push(patient);
+
+  addToQueue(patient);
+  const appt = processQueue();
+
+  expect(appt.status).toBe("Scheduled");
+});

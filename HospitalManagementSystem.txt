@@ -1,4 +1,3 @@
-
 const doctors = [];
 const patients = [];
 const appointments = [];
@@ -18,6 +17,20 @@ class Doctor {
   }
 }
 
+function registerDoctor(name, department, contact) {
+  const doctor = new Doctor(name, department, contact);
+  doctors.push(doctor);
+  return doctor;
+}
+
+function viewAllDoctors() {
+  return doctors;
+}
+
+function getAvailableDoctors() {
+  return doctors.filter((doctor) => doctor.available);
+}
+
 class Patient {
   constructor(name, age, contact, reason, priority = false) {
     this.id = Patient.incrementId();
@@ -27,10 +40,17 @@ class Patient {
     this.reason = reason;
     this.priority = priority;
   }
+
   static incrementId() {
     Patient.lastId = (Patient.lastId || 0) + 1;
     return Patient.lastId;
   }
+}
+
+function registerPatient(name, age, contact, reason, priority = false) {
+  const patient = new Patient(name, age, contact, reason, priority);
+  patients.push(patient);
+  return patient;
 }
 
 class Appointment {
@@ -41,35 +61,60 @@ class Appointment {
     this.time = time;
     this.status = "Scheduled";
   }
+
   static incrementId() {
     Appointment.lastId = (Appointment.lastId || 0) + 1;
     return Appointment.lastId;
   }
 }
 
-function addToQueue(patient) {
-  if (patient.priority) {
-    queue.unshift(patient.id);
-  } else {
-    queue.push(patient.id);
+function isDoctorAvailable(doctor, time) {
+  return !appointments.some(
+    (appt) => appt.doctor.id === doctor.id && appt.time === time
+  );
+}
+
+function scheduleAppointment(patient, doctor, time) {
+  if (!isDoctorAvailable(doctor, time)) {
+    throw new Error("Doctor already has an appointment at this time!");
   }
+
+  const appointment = new Appointment(patient, doctor, time);
+  appointments.push(appointment);
+  doctor.available = false;
+  return appointment;
+}
+
+function addToQueue(patient) {
+  if (patient.priority) queue.unshift(patient.id);
+  else queue.push(patient.id);
   return queue;
 }
 
 function processQueue() {
   if (queue.length === 0) return null;
-  const freeDoctor = doctors.find((doctor) => doctor.available);
+  const freeDoctor = doctors.find((doc) => doc.available);
   if (!freeDoctor) return null;
 
   const patientId = queue.shift();
-  const patient = patients.find((patient) => patient.id === patientId);
+  const patient = patients.find((sick) => sick.id === patientId);
   if (!patient) return null;
 
+  const appointment = new Appointment(
+    patient,
+    freeDoctor,
+    new Date().toLocaleString()
+  );
   freeDoctor.available = false;
-  const appointment = new Appointment(patient, freeDoctor, new Date().toLocaleString());
   appointments.push(appointment);
   return appointment;
 }
 
+function updateAppointmentStatus(appointmentId, status) {
+  const appointment = appointments.find((appoint) => appoint.id === appointmentId);
+  if (!appointment) return null;
+  appointment.status = status; 
+  return appointment;
+}
 
-module.exports = { Doctor, Patient, Appointment, doctors, patients, appointments, queue, addToQueue, processQueue};
+module.exports = { Doctor, Patient, Appointment, doctors, patients, appointments, queue, registerDoctor,  viewAllDoctors, getAvailableDoctors, registerPatient, scheduleAppointment,  isDoctorAvailable, addToQueue,  processQueue, updateAppointmentStatus, };
